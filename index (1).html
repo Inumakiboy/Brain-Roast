@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain Roast – Learn Math, Get Trolled</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--board:#1f3b36;--board2:#2a4d46;--chalk:#f4f1e6;--gold:#ffb627;--pink:#ff4f8b;--sky:#5cc8ff;--ok:#7be0a0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--board);color:var(--chalk);font:800 17px/1.45 Nunito,system-ui,sans-serif;background-image:radial-gradient(var(--board2) 1.5px,transparent 1.5px);background-size:26px 26px}
+h1,h2,.big{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;letter-spacing:.5px}
+#app{max-width:760px;margin:auto;padding:16px 14px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:30px;margin:0;color:var(--gold);transform:rotate(-2deg)}
+.xp{flex:1;min-width:160px;max-width:260px;font-size:13px}
+.bar{height:10px;border-radius:9px;background:#0004;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--pink)}
+.sub{opacity:.85;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--chalk);color:#12231f;border:0;border-radius:6px 18px 6px 18px;padding:14px;text-align:left;cursor:pointer;font:inherit;box-shadow:4px 4px 0 #0006;transition:transform .12s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px) rotate(-.6deg);outline:3px solid var(--gold)}
+.card b{display:block;font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:18px}
+.card small{display:block;opacity:.75;font-weight:600}
+.card em{font-style:normal;font-size:13px;color:#b0306a}
+.chaos{background:var(--pink);color:#fff}.chaos em{color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;font-size:15px}
+.q{background:var(--chalk);color:#12231f;border-radius:6px 20px 6px 20px;padding:20px;font-size:21px;box-shadow:5px 5px 0 #0006;position:relative}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;font-size:20px;padding:14px;border:3px solid var(--chalk);background:transparent;color:var(--chalk);border-radius:12px;cursor:pointer;transition:transform .2s}
+.opt:hover:not(:disabled),.opt:focus-visible{background:var(--chalk);color:#12231f;outline:none}
+.opt.good{background:var(--ok);color:#12231f;border-color:var(--ok)}.opt.bad{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn{font:inherit;font-family:'Bowlby One',Impact,sans-serif;background:var(--gold);color:#12231f;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;box-shadow:3px 3px 0 #0006}
+.btn.ghost{background:transparent;color:var(--chalk);box-shadow:none;border:2px dashed var(--chalk);font-family:inherit;padding:8px 12px;font-size:15px}
+.fb{background:#0004;border-left:6px solid var(--gold);border-radius:8px;padding:12px 14px;margin:12px 0}
+.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--pink)}
+.tag{display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:2px 8px;font-size:13px;transform:rotate(-2deg);margin-bottom:8px}
+.ad{background:var(--sky);color:#12231f;border-radius:8px;padding:8px 12px;margin:10px 0;cursor:pointer;font-size:15px}
+.ov{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:9}
+.ov>div{background:var(--chalk);color:#12231f;border-radius:16px;padding:22px;max-width:380px;text-align:center}
+.ov .btn{margin:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#12231f;padding:10px 16px;border-radius:10px;z-index:10;max-width:90%}
+li{margin:6px 0}.stat{font-size:42px;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[R(0,a.length-1)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d==1?''+n:n+'/'+d};
+const rs=x=>'₹'+x.toLocaleString('en-IN'),pc=x=>x+'%',r2=x=>+x.toFixed(2);
+const Q=(q,a,w,t,f)=>({q,a,w,t,f});
+const bank=(items)=>()=>{const[q,a,w,t]=pick(items);return Q(q,a,w,t)};
+
+const T=[
+{id:'ar',i:'🧮',n:'Chai-Stall Arithmetic',s:'+ − × ÷ and BODMAS',g:[
+()=>{const a=R(8,25),b=R(11,19);return Q(`Chai costs ₹${a}. You order ${b} cups for the office. Total bill?`,a*b,[a*b+a,a*b-a,a*b+10],`Split it: ${a}×${b} = ${a}×10 + ${a}×${b-10} = ${a*10} + ${a*(b-10)}.`,rs)},
+()=>{const n=R(4,7),p=R(10,50)*10;return Q(`${n} friends order dinner worth ${rs(p*(n-1))}. One "forgot his wallet". How much does each paying friend pay?`,p,[Math.round(p*(n-1)/n),p+50,p-30],`Only ${n-1} people pay, so divide by ${n-1}, not ${n}.`,rs)},
+()=>{const p=R(120,480);return Q(`You hand over ₹1000 for a ₹${p} shirt. Change?`,1000-p,[1000-p+10,1000-p-10,p],`Count up: ₹${p} → next hundred → ₹1000. Easier than subtracting.`,rs)},
+()=>{const a=R(2,9),b=R(2,9),c=R(2,9);return Q(`${a} + ${b} × ${c} = ?`,a+b*c,[(a+b)*c,a*b+c,a+b+c],`BODMAS: multiply before you add. ${b}×${c}=${b*c}, then +${a}.`)}]},
+{id:'fr',i:'🍛',n:'Biryani Fractions & Ratios',s:'Fractions, ratios, scaling',g:[
+()=>{const t=12*R(2,4);return Q(`A biryani has ${t} pieces. Uncle eats 1/3, you eat 1/4. How many are left?`,t-t/3-t/4,[t/3+t/4,t-t/3,t-t/4],`1/3 of ${t} = ${t/3}, 1/4 = ${t/4}. Subtract both from ${t}.`)},
+()=>{const[a,b,c,d]=pick([[1,2,1,3],[1,4,1,6],[2,3,1,4],[3,4,1,6],[1,3,1,5]]);const n=a*d+c*b,m=b*d;return Q(`${a}/${b} + ${c}/${d} = ?`,fr(n,m),[fr(a+c,b+d),fr(a*c,b*d),fr(n+1,m)],`Never add tops and bottoms! Common denominator ${m}: ${a*d}/${m} + ${c*b}/${m} = ${n}/${m}.`)},
+()=>{const n=R(2,6)*4;return Q(`A recipe for 4 people needs 3 tomatoes. You are cooking for ${n}. Tomatoes?`,n*3/4,[n*3/4+3,n/4,n*3/4-3],`Ratio: 3 tomatoes per 4 people = 0.75 each. ${n}×0.75.`)},
+()=>{const k=R(2,4),r=R(2,6);return Q(`Rice : water should be 1 : ${k}. You use ${r} cups of rice. Water?`,r*k,[r+k,r*k+1,r*(k-1)||1],`1:${k} means ${k} times the rice.`,x=>x+' cups')}]},
+{id:'pc',i:'🏷️',n:'Discounts, GST & EMI',s:'Percentages & money tricks',g:[
+()=>{const P=R(5,40)*1000,D=pick([10,20,25,30,40,50]);return Q(`Phone: ${rs(P)}. Sale: ${D}% off. Sale price?`,P*(100-D)/100,[P*D/100,P*(100+D)/100,P-D],`${D}% of ${rs(P)} = ${rs(P*D/100)}. Subtract it.`,rs)},
+()=>{const a=pick([10,20,25,30,50]),b=pick([10,20,30,50]);return Q(`Shop shouts: "${a}% off PLUS extra ${b}% off!" What is the REAL total discount?`,r2(100-(100-a)*(100-b)/100),[a+b,r2(a+b-2),r2(a+b+3)],`Discounts multiply: ${100-a}% × ${100-b}% = ${r2((100-a)*(100-b)/100)}% left to pay. Never just add them.`,pc)},
+()=>{const P=R(2,20)*500;return Q(`Bill ${rs(P)} + 18% GST. Total to pay?`,r2(P*1.18),[P+18,r2(P*1.018),r2(P*.82)],`18% = 10% + 8%. ${rs(P)}×0.18 = ${rs(P*.18)}. Add it.`,rs)},
+()=>{const P=R(1,10)*10000,r=pick([5,6,8,10,12]),t=R(2,5);return Q(`Loan ${rs(P)} at ${r}% simple interest per year for ${t} years. Interest?`,P*r*t/100,[P*r/100,P*r*t,P*(r+t)/100],`Simple Interest = P × R × T ÷ 100.`,rs)},
+()=>{const o=pick([50,80,100,125,200]),p=pick([10,20,25,40]);return Q(`Petrol goes from ₹${o} to ₹${o*(100+p)/100}. Percentage increase?`,p,[p+5,p-5,p*2],`Increase ÷ original × 100 = ${o*p/100}/${o}×100.`,pc)}]},
+{id:'al',i:'🕵️',n:'Find X, Find Peace',s:'Algebra from easy to evil',g:[
+()=>{const x=R(2,30),b=R(3,40);return Q(`x + ${b} = ${x+b}. Find x.`,x,[x+b,x+1,x-1],`Do the opposite: subtract ${b} from both sides.`)},
+()=>{const a=R(2,9),x=R(2,15),b=R(1,30);return Q(`${a}x + ${b} = ${a*x+b}. Find x.`,x,[a*x+b-a,x+1,x-1],`Remove +${b} first, then divide by ${a}. Undo in reverse order!`)},
+()=>{const x=R(10,40),d=R(2,20);return Q(`Two numbers add up to ${2*x-d} and differ by ${d}. The bigger one?`,x,[x-d,x+d/2,2*x-d-x+d],`Bigger = (sum + difference) ÷ 2 = (${2*x-d}+${d})/2.`)},
+()=>{const x=R(2,12),a=R(3,8),c=R(1,a-1),b=R(1,15);return Q(`${a}x + ${b} = ${c}x + ${(a-c)*x+b}. Find x.`,x,[x+1,x-1,x+2],`Collect x's on one side: ${a-c}x = ${(a-c)*x}. Divide.`)}]},
+{id:'ge',i:'📐',n:'Rangoli Geometry',s:'Area, angles, Pythagoras',g:[
+()=>{const l=R(8,20),w=R(5,15);return Q(`Living room ${l}m × ${w}m. Tile area needed?`,l*w,[2*(l+w),l+w,l*w+l],`Area = length × width. Perimeter (2×(l+w)) is the trap.`,x=>x+' m²')},
+()=>{const a=R(30,80),b=R(30,80);return Q(`A triangle has angles ${a}° and ${b}°. Third angle?`,180-a-b,[360-a-b,90-a,180-a],`Triangle angles always add to 180°.`,x=>x+'°')},
+()=>{const[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]);return Q(`Ladder against a wall: bottom ${a}m from wall, top ${b}m high. Ladder length?`,c,[a+b,c+1,c-1],`Pythagoras: a²+b²=c² → ${a*a}+${b*b}=${c*c}, so √${c*c}.`,x=>x+' m')},
+()=>{const r=R(2,10);return Q(`Pizza radius ${r} cm. Area? (use π = 3.14)`,r2(3.14*r*r),[r2(2*3.14*r),r2(3.14*r),r2(3.14*2*r*r)],`Area = π r². Circumference (2πr) is the usual trap.`)},
+()=>{const n=R(5,10);return Q(`Sum of interior angles of a ${n}-sided polygon?`,(n-2)*180,[n*180,(n-1)*180,(n-2)*90],`(n−2)×180: split into triangles from one corner.`,x=>x+'°')}]},
+{id:'pw',i:'🚀',n:'Powers & Roots',s:'Squares, exponents, growth',g:[
+()=>{const n=R(11,30);return Q(`√${n*n} = ?`,n,[n+1,n-1,n*2],`${n}×${n}=${n*n}. Memorise squares up to 30!`)},
+()=>{const b=R(5,10);return Q(`2^${b} = ?`,2**b,[2*b,2**b/2,2**b+2],`Keep doubling: 2,4,8,16,32,64,128,256,512,1024.`)},
+()=>{const a=R(2,9),b=R(2,9);return Q(`10^${a} × 10^${b} = 10^?`,a+b,[a*b,a+b+1,a+b-1],`Same base, multiply → ADD the powers.`)},
+()=>{const n=R(8,12);return Q(`You get ₹1 on day 1, and it doubles daily. Day ${n} amount?`,2**(n-1),[n*2,2*n-1,2**n],`Day n = 2^(n−1). Doubling beats everything. Eventually.`,rs)}]},
+{id:'sq',i:'🔢',n:'Pattern Police',s:'Sequences & number magic',g:[
+()=>{const a=R(2,20),d=R(3,9);return Q(`${[0,1,2,3].map(i=>a+i*d).join(', ')}, ?`,a+4*d,[a+4*d+1,a+5*d,a+3*d+d-1],`Constant gap of ${d}: add ${d} each time.`)},
+()=>{const a=R(1,5),r=pick([2,3]);return Q(`${[0,1,2,3].map(i=>a*r**i).join(', ')}, ?`,a*r**4,[a*r**3+r,a*r**4+r,a*r**3*(r+1)],`Each term is ×${r}. A geometric sequence.`)},
+()=>{const x=R(1,5),y=R(2,6);return Q(`${x}, ${y}, ${x+y}, ${x+2*y}, ${2*x+3*y}, ?`,3*x+5*y,[3*x+5*y+1,3*x+4*y,2*x+4*y],`Fibonacci rule: each number is the sum of the previous two.`)},
+()=>{const n=R(10,50);return Q(`1 + 2 + 3 + … + ${n} = ?`,n*(n+1)/2,[n*n,n*(n+1),n*(n-1)/2],`Gauss trick: n(n+1)/2 = ${n}×${n+1}/2.`)}]},
+{id:'pr',i:'🎲',n:'Luck & Stats',s:'Probability, mean, median',g:[
+()=>{const m=R(15,35),a=R(1,8),b=R(1,8),c=R(1,8),n=sh([m-a,m+a+b,m-b,m+c,m-c]);return Q(`Marks: ${n.join(', ')}. Mean (average)?`,m,[m+1,m-1,n.sort((x,y)=>x-y)[2]===m?m+2:n[2]],`Add all, divide by 5. Total ${m*5} ÷ 5.`)},
+()=>{const s=new Set;while(s.size<5)s.add(R(10,99));const n=[...s].sort((a,b)=>a-b);return Q(`Median of ${sh(n).join(', ')}?`,n[2],[n[1],n[3],Math.round(n.reduce((a,b)=>a+b)/5)],`Sort first, then take the middle: ${n.join(', ')}.`)},
+bank([["Coin landed heads 5 times in a row. Chance the next flip is heads?","1/2",["Less than 1/2","More than 1/2 (it's due!)","1/32"],"Coins have no memory. That's the gambler's fallacy."],
+["Two dice. Probability the sum is 7?","1/6",["1/7","1/12","7/36"],"6 of 36 combinations make 7: the most likely sum."],
+["Pick one card from 52. Probability it's red?","1/2",["1/4","1/13","2/3"],"26 red out of 52."],
+["Bag: 3 red, 2 blue balls. Chance of picking red?","3/5",["2/5","1/2","1/3"],"Favourable ÷ total = 3/5."],
+["Ticket ₹10. 1-in-1000 chance to win ₹5000. Average winnings per ticket?","₹5",["₹5000","₹10","₹50"],"Expected value = 5000 × 1/1000. You pay ₹10: lose ₹5 on average."],
+["Monty Hall: 3 doors, 1 car. You pick, host opens a goat door. Win chance if you SWITCH?","2/3",["1/2","1/3","1"],"Your first pick stays 1/3, so the rest (2/3) lands on the other door."],
+["People needed in a room for a >50% chance two share a birthday?","23",["183","100","50"],"Count pairs: 23 people make 253 pairs. Counter-intuitive!"]])]},
+{id:'tm',i:'🛺',n:'Auto, Clock & Work',s:'Speed, time, work problems',g:[
+()=>{const s=pick([30,40,45,60]),t=pick([2,3,1.5,2.5]);return Q(`Auto goes at ${s} km/h for ${t} hours. Distance?`,s*t,[s+t,s*t+s,s/t],`Distance = speed × time.`,x=>x+' km')},
+()=>{const s=pick([30,40,50,60]),t=R(2,5);return Q(`${s*t} km at ${s} km/h. Time taken?`,t,[s*t*s,t+1,t-1],`Time = distance ÷ speed.`,x=>x+' h')},
+()=>{const[a,b]=pick([[60,40],[30,60],[20,30],[40,60]]);return Q(`You drive to town at ${a} km/h and return at ${b} km/h. Average speed?`,r2(2*a*b/(a+b)),[(a+b)/2,a+b-20,r2(2*a*b/(a+b)+4)],`NOT the simple average! Harmonic mean = 2ab/(a+b), since you spend longer at the slow speed.`,x=>x+' km/h')},
+()=>{const[a,b]=pick([[6,3],[12,6],[10,15],[20,30],[12,4]]);return Q(`Ravi paints a house in ${a} days, Suresh in ${b} days. Together?`,a*b/(a+b),[(a+b)/2,a+b,Math.abs(a-b)],`Add rates: 1/${a}+1/${b}. Together = ab/(a+b) = ${a*b}/${a+b}.`,x=>x+' days')},
+()=>{const h=pick([2,3,4,6,8]);return Q(`Angle between clock hands at exactly ${h}:00?`,h*30>180?360-h*30:h*30,[h*15,h*30+30,180-h*10],`Each hour mark = 30°. Take the smaller angle.`,x=>x+'°')}]},
+{id:'ns',i:'🔍',n:'Number Detective',s:'Primes, LCM, HCF, divisibility',g:[
+()=>{const[a,b]=pick([[4,6],[6,8],[9,12],[10,15],[8,12]]);return Q(`Two buses leave together; one every ${a} min, one every ${b} min. They leave together again after?`,a*b/gcd(a,b),[a*b+a,gcd(a,b),a+b],`LCM = smallest number both divide into.`,x=>x+' min')},
+()=>{const[a,b]=pick([[12,18],[24,36],[16,40],[45,60]]);return Q(`Cut ${a}cm and ${b}cm ropes into equal biggest pieces. Piece length?`,gcd(a,b),[gcd(a,b)*2,a-b,gcd(a,b)+1],`HCF = biggest number dividing both.`,x=>x+' cm')},
+()=>{const p=pick([53,59,61,67,71,73,79,83,89,97]);return Q(`Which of these is PRIME?`,p,sh([51,57,87,91,93,77,81,119,121,133]).slice(0,3),`Prime = only 1 and itself. Check divisors up to √n. 51, 57, 87, 91 are classic fakes.`)},
+()=>{const k=R(12,110);return Q(`Which number is divisible by 9?`,9*k,[9*k+1,9*k+2,9*k-1],`Digits of a multiple of 9 add up to a multiple of 9.`)}]},
+{id:'bt',i:'🧠',n:'Brain Trolls',s:'Trick questions. You will fall.',g:[
+bank([["Bat + ball cost ₹110. Bat costs ₹100 MORE than ball. Ball?","₹5",["₹10","₹15","₹105"],"Ball x, bat x+100 → 2x+100=110 → x=5. Fast brains say ₹10 (wrong)."],
+["How many months have 28 days?","All 12",["1","2","0"],"February has 28 days... and so does everyone else. Read carefully."],
+["5 machines make 5 widgets in 5 min. 100 machines make 100 widgets in?","5 min",["100 min","20 min","1 min"],"Each machine makes 1 widget per 5 minutes."],
+["Farmer has 17 sheep. All but 9 run away. Left?","9",["8","17","0"],"'All but 9' means 9 stay."],
+["What does 0.1 + 0.2 equal inside a real computer?","0.30000000000000004",["0.3","0.03","3"],"Computers store decimals in binary, so tiny errors appear."],
+["Lily pads double daily and cover a lake on day 48. Half-covered on day?","47",["24","46","1"],"One day earlier. Doubling grows fast."],
+["Half of 2 + 2 = ?","3",["2","1","4"],"Half of 2 is 1, then +2 = 3. Operator precedence again."],
+["1 kg iron vs 1 kg cotton: heavier?","Same",["Iron","Cotton","Depends on mood"],"Both weigh 1 kg."],
+["Divide 30 by half, then add 10.","70",["25","40","15"],"30 ÷ 0.5 = 60 (not 15!). Then +10."],
+["Doctor gives you 3 pills, one every 30 min. Time till all taken?","60 min",["90 min","30 min","120 min"],"Pill 1 at 0, pill 2 at 30, pill 3 at 60. Count the gaps, not pills."],
+["9 + 9 ÷ 9 × 9 − 9 = ?","9",["0","18","81"],"9÷9=1, ×9=9. So 9+9−9."]])]}
+];
+T.push({id:'ch',i:'💥',n:'TOTAL CHAOS',s:'Everything, shuffled',chaos:1,g:T.flatMap(t=>t.g)});
+const ROAST=["Even the calculator is embarrassed for you.","Confidence: 100%. Accuracy: 0%.","Bro, your school teacher just sneezed.","Maths is not a vibe. Try again.","That answer came from a WhatsApp forward.","Your EMI plan is in danger.","Wow. Bold. Wrong, but bold.","Wrong. Your future self is disappointed."];
+const PRAISE=["Correct! Don't let it go to your head.","Brain.exe is working!","Right! Your school teacher is crying happy tears.","Nailed it. Suspiciously good.","Correct! Free chai for you ☕","Boom. Ramanujan nodded from heaven."];
+const CALC=["Calculator.exe has left the chat.","Calculator says: use your brain.","Calculator is on a chai break.","Battery 1%. Mind 100%. Go."];
+const LV=["Calculator Cheater","Chai-Stall Accountant","WhatsApp Statistician","EMI Survivor","Auto-Fare Negotiator","Sunday Mathematician","Ramanujan's Neighbour","Legend of Math"];
+let S={xp:0,best:0,m:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('brainroast')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('brainroast',JSON.stringify(S))}catch(e){}};
+const lvl=()=>Math.min(Math.floor(S.xp/150),LV.length-1);
+let G=null;
+function head(){const l=lvl(),p=l==LV.length-1?100:(S.xp%150)/1.5;return `<header><h1 class="logo">Brain Roast 🔥</h1><div class="xp">Lv ${l+1}: ${LV[l]} · ${S.xp} XP<div class="bar"><i style="width:${p}%"></i></div></div></header>`}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+function home(){G=null;$('#app').innerHTML=head()+`<p class="sub">Learn real math, get roasted for mistakes. Pick a topic (10 questions, 3 lives). Best streak: ${S.best} 🔥</p><div class="grid">${T.map(t=>`<button class="card ${t.chaos?'chaos':''}" data-t="${t.id}"><b>${t.i} ${t.n}</b><small>${t.s}</small><em>${S.m[t.id]||0} solved</em></button>`).join('')}</div>`;
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>start(b.dataset.t))}
+function start(id){G={t:T.find(t=>t.id==id),n:0,sc:0,lives:3,st:0,miss:[],seen:new Set};next()}
+function next(){if(G.n>=10||G.lives<=0)return end();G.n++;let o,k=0;do{o=pick(G.t.g)()}while(G.seen.has(o.q)&&k++<20);G.seen.add(o.q);
+const f=o.f||(x=>x);let w=[...new Set(o.w.filter(x=>x!==o.a))];
+while(w.length<3){const d=r2(o.a+pick([-1,1])*R(1,Math.max(2,Math.round(Math.abs(o.a)*.2))));if(d!==o.a&&!w.includes(d)&&d>=0)w.push(d)}
+G.o=o;G.f=f;G.opts=sh([o.a,...w.slice(0,3)]);G.done=0;G.troll=Math.random()<.35?pick(['confirm','run','ad']):'';G.dodges=0;draw()}
+function draw(){const o=G.o,tr={confirm:'TROLL ALERT: the game will doubt you',run:'TROLL ALERT: answers are shy',ad:'TROLL ALERT: sponsored distraction'}[G.troll];
+$('#app').innerHTML=head()+`<div class="top"><span>${G.t.i} ${G.t.n} · Q${G.n}/10</span><span>${'❤️'.repeat(G.lives)||'💀'} · 🔥${G.st}</span></div>
+<div class="q">${tr?`<span class="tag">${tr}</span><br>`:''}${o.q}</div>
+${G.troll=='ad'?`<div class="ad" id="ad">🎁 CONGRATS! You won a FREE calculator! Tap to claim</div>`:''}
+<div class="opts">${G.opts.map((v,i)=>`<button class="opt" data-i="${i}">${G.f(v)}</button>`).join('')}</div>
+<button class="btn ghost" id="calc">📱 Use calculator</button><div id="fb"></div>`;
+document.querySelectorAll('.opt').forEach(b=>{b.onclick=()=>pickAns(+b.dataset.i);
+if(G.troll=='run')b.onpointerenter=()=>{if(G.dodges<4&&!G.done){G.dodges++;b.style.transform=`translate(${R(-30,30)}px,${R(-12,12)}px) rotate(${R(-6,6)}deg)`}}});
+$('#calc').onclick=()=>toast(pick(CALC));if($('#ad'))$('#ad').onclick=()=>toast('Claimed! Your free calculator is: your brain.')}
+function pickAns(i){if(G.done)return;if(G.troll=='confirm'){G.troll='';const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div><h2>Are you SURE?</h2><p>Most people change their answer here. (Statistically they are right to... or wrong. Who knows.)</p><button class="btn" id="y">Yes, final</button><button class="btn" id="n">Let me think</button></div>`;document.body.append(ov);$('#y').onclick=()=>{ov.remove();pickAns(i)};$('#n').onclick=()=>{ov.remove();toast('Smart. Or scared.')};return}
+G.done=1;const ok=G.opts[i]===G.o.a;
+document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=1;b.style.transform='';if(G.opts[j]===G.o.a)b.classList.add('good');else if(j==i)b.classList.add('bad')});
+if(ok){G.sc++;G.st++;const g=10+Math.min(G.st,5)*2;S.xp+=g;S.best=Math.max(S.best,G.st);S.m[G.t.id]=(S.m[G.t.id]||0)+1}
+else{G.lives--;G.st=0;G.miss.push(G.o)}
+save();
+$('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'✅':'❌'} ${pick(ok?PRAISE:ROAST)}</b>${ok?'':`<br>Answer: <b>${G.f(G.o.a)}</b>`}<br>💡 ${G.o.t}</div><button class="btn" id="nx">${G.n>=10||G.lives<=0?'See result':'Next'}</button>`;
+$('#nx').onclick=next;$('#nx').focus()}
+function end(){const win=G.lives>0,s=G.sc,rank=s>=9?'Math Overlord 👑':s>=7?'Respectable Human':s>=5?'Needs More Chai':'Back to Class 5';
+$('#app').innerHTML=head()+`<div class="q" style="text-align:center"><h2>${win?'Round complete':'Out of lives 💀'}</h2><div class="stat">${s}/10</div><p>${rank}</p></div>
+${G.miss.length?`<h2>Revise these</h2><ul>${G.miss.map(o=>`<li><b>${o.q}</b><br>Answer: ${(o.f||(x=>x))(o.a)}. ${o.t}</li>`).join('')}</ul>`:'<p>Zero mistakes. Suspicious.</p>'}
+<button class="btn" id="a">Play again</button> <button class="btn ghost" id="h">Topics</button>`;
+$('#a').onclick=()=>start(G.t.id);$('#h').onclick=home}
+home();
+</script></body></html>
